@@ -1,5 +1,8 @@
 {
   "schema_version": 1,
+  "interference": {
+    "url": "http://192.168.8.78:3002/demo/interference/reducer"
+  },
   "files": {
     "custom-part1": {
       "url": "https://kasol-store-1251959208.cos.ap-shanghai.myqcloud.com/custom-part1.pdf",

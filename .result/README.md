@@ -10,11 +10,13 @@
 | 非标件 2 | [mate/resources.json](mate/resources.json) | `custom-part2` | `custom-part2.pdf` |
 | 非标件 3 | [mate/resources.json](mate/resources.json) | `custom-part3` | `custom-part3.pdf` |
 
-五项资源均位于 `https://kasol-store-1251959208.cos.ap-shanghai.myqcloud.com/`，每项的完整地址写在 JSON 中。下载需要宿主可访问该域名，无需云账号密钥。二维成品图和控制计划在必要输入齐全后当轮交付；参数检查失败或信息差异不增加确认步骤。`mate` 表示第三阶段的装配相关结果，目前仅配置三个非标件 PDF，不表示已提供装配分析、干涉检查或实际出图服务。
+五项文件资源均位于 `https://kasol-store-1251959208.cos.ap-shanghai.myqcloud.com/`，每项的完整地址写在 JSON 中。下载需要宿主可访问该域名，无需云账号密钥。二维成品图和控制计划在必要输入齐全后当轮交付；参数检查失败或信息差异不增加确认步骤。非标件出图／生图默认交付全部三个 PDF，无额外必填输入。
+
+`mate/resources.json` 另含 `interference.url`，值为 `http://192.168.8.78:3002/demo/interference/reducer`。干涉检查需要用户先上传 STEP／STP，然后优先在 Agent 内嵌浏览器打开并展示此局域网页面；内嵌浏览器不可用时再调用系统默认浏览器。不自动上传附件、不在本地计算干涉。页面打开和三个 PDF 交付不表示已对当前模型完成计算或重新出图。执行规则见 [装配任务](../references/assembly.md)。
 
 ## 配置格式
 
-每个配置使用 `schema_version: 1`，`files` 以脚本的 `kind` 为键：
+每个配置使用 `schema_version: 1`。`interference.url` 仅用于浏览器导航，允许上述 HTTP 地址，不传给 PDF 下载脚本。`files` 以脚本的 `kind` 为键：
 
 - `url`：文件的完整 HTTPS 下载地址。
 - `filename`：本次交付使用的文件名，不含目录。
